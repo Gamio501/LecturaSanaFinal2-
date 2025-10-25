@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Usuario</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div th:replace="fragmentos/navbar :: navbar"></div>
+    <div class="bg-gradient d-flex justify-content-center pt-5">
+        <div class="bg-white p-5 rounded-5 text-secondary shadow w-100" style="max-width: 55rem;">
+            <div class="d-flex justify-content-center">
+                <img src="https://cdn-icons-png.flaticon.com/512/6681/6681204.png" alt="login-icon"
+                    style="height: 7rem;">
+            </div>
+            <div class="text-center fs-1 fw-bold">REGÍSTRATE</div>
+
+            <div class="container mt-4">
+                <p class="text-center text-muted">Ingresa tus datos para crear una cuenta</p>
+
+                <form class="row g-3" th:action="@{/procesar_registro}" method="POST">
+                    <div class="col-12 col-md-6">
+                        <div class="input-group">
+                            <span class="input-group-text bg-white border-end-0">
+                                <img src="https://cdn-icons-png.freepik.com/512/6135/6135267.png" alt="nombre-icon"
+                                    style="height: 2rem;">
+                            </span>
+                            <input type="text" class="form-control border-start-0" name="nombre" placeholder="Nombre*"
+                                required>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="input-group">
+                            <span class="input-group-text bg-white border-end-0">
+                                <img src="https://static.vecteezy.com/system/resources/previews/016/058/870/non_2x/line-icon-for-surname-vector.jpg"
+                                    alt="apellidos-icon" style="height: 2rem;">
+                            </span>
+                            <input type="text" class="form-control border-start-0" name="apellidos"
+                                placeholder="Apellidos*" required>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="input-group">
+                            <span class="input-group-text bg-white border-end-0">
+                                <img src="https://media.istockphoto.com/id/1419375918/es/vector/icono-de-tarjeta-de-identificaci%C3%B3n-icono-de-identificaci%C3%B3n-de-la-licencia-de-conducir.jpg?s=612x612&w=0&k=20&c=RpMjklYqV4xsHg1ZXjPZIWgGycSpjrLR6iU4rtVfZ98="
+                                    alt="tipo-doc-icon" style="height: 2rem;">
+                            </span>
+                            <select class="form-select border-start-0" name="tipo_documento" required>
+                                <option value="" disabled selected>Tipo de documento</option>
+                                <option value="dni">DNI</option>
+                                <option value="pasaporte">Pasaporte</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="input-group">
+                            <span class="input-group-text bg-white border-end-0">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmV35f8kb0E2en_aSTvB3tgpw8TlSSgzKf9w&s"
+                                    alt="num-doc-icon" style="height: 2rem;">
+                            </span>
+                            <input type="text" class="form-control border-start-0" name="numero_documento"
+                                placeholder="Número de Documento" required>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="input-group">
+                            <span class="input-group-text bg-white border-end-0">
+                                <img src="https://cdn-icons-png.flaticon.com/512/5323/5323603.png" alt="telefono-icon"
+                                    style="height: 2rem;">
+                            </span>
+                            <input type="text" class="form-control border-start-0" name="telefono"
+                                placeholder="Teléfono">
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="input-group">
+                            <span class="input-group-text bg-white border-end-0">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRohm_izDQhXjqbEts1Qm3sg33hsQKI33nTGw&s"
+                                    alt="genero-icon" style="height: 2rem;">
+                            </span>
+                            <select class="form-select border-start-0" name="genero">
+                                <option value="" disabled selected>Género</option>
+                                <option value="masculino">Masculino</option>
+                                <option value="femenino">Femenino</option>
+                                <option value="otro">Otro / prefiero no decirlo</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="input-group">
+                            <span class="input-group-text bg-white border-end-0">
+                                <img src="https://cdn-icons-png.flaticon.com/512/3159/3159400.png" alt="cumple-icon"
+                                    style="height: 2rem;">
+                            </span>
+                            <input type="date" class="form-control border-start-0" name="cumpleanos">
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="input-group">
+                            <span class="input-group-text bg-white border-end-0">
+                                <img src="https://cdn-icons-png.flaticon.com/512/95/95645.png" alt="email-icon"
+                                    style="height: 2rem;">
+                            </span>
+                            <input type="email" class="form-control border-start-0" name="email"
+                                placeholder="Correo electrónico*" required>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="input-group">
+                            <span class="input-group-text bg-white border-end-0">
+                                <img src="https://img.freepik.com/vector-premium/icono-acceso-contrasena-vector-simple-mejor-nivel-seguridad_98396-68427.jpg?semt=ais_hybrid&w=740&q=80"
+                                    alt="password-icon" style="height: 2rem;">
+                            </span>
+                            <input type="password" class="form-control border-start-0" name="password"
+                                placeholder="Contraseña*" required>
+                            <span class="input-group-text text-danger fw-bold bg-white border-0">SEGURIDAD: BAJA</span>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="input-group">
+                            <span class="input-group-text bg-white border-end-0">
+                                <img src="https://img.freepik.com/vector-premium/icono-acceso-contrasena-vector-simple-mejor-nivel-seguridad_98396-68427.jpg?semt=ais_hybrid&w=740&q=80"
+                                    alt="confirm-password-icon" style="height: 2rem;">
+                            </span>
+                            <input type="password" class="form-control border-start-0" name="confirm_password"
+                                placeholder="Confirmar contraseña*" required>
+                        </div>
+                    </div>
+
+                    <div class="text-center col-12">
+                        <button type="submit" class="btn text-white w-50 mt-3 fw-semibold"
+                            style="background-color: cadetblue; border-radius: 5px;">
+                            REGISTRARSE
+                        </button>
+                    </div>
+
+                </form>
+
+                <div class="text-center mt-3">
+                    <small>¿Ya tienes cuenta? <a th:href="@{/login}">Inicia sesión</a></small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="fragmentos/footer :: footer"></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Librería LecturaSana - Novedades</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" />
+        <link rel="stylesheet" th:href="@{/css/style4.css}" />
+    </head>
+    <body>
+        <div th:replace="fragmentos/navbar :: navbar"></div>
+        <div class="sucu">
+            <div class="space">
+            <h1 class="titular">Novedades</h1>
+             </div>
+            <div class="container">
+                <div class="row g-3">
+
+                    <div class="col-12 col-md-6 d-flex justify-content-center"
+                         th:each="novedad : ${novedades}">
+                        <div class="card" style="width:25rem; align-items: center;">
+
+                            <img th:src="@{${novedad.imagen}}" 
+                                 class="card-img-top"
+                                 th:alt="${novedad.titulo}"
+                                 onerror="this.src='https://via.placeholder.com/300x400/6c757d/ffffff?text=Imagen+No+Disponible'">
+
+                            <div class="card-body">
+                                <h5 class="card-title" th:text="${novedad.titulo}"></h5>
+                                <p class="card-text" th:text="${novedad.descripcion}"></p>
+                                <a th:href="@{'/detalle/' + ${novedad.apartado}}" class="btn btn-primary">Ver Más...</a>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div th:replace="fragmentos/footer :: footer"></div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    </body>
+
+
+
+</html>

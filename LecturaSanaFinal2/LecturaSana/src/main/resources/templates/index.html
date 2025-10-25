@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Librería LecturaSana - Inicio</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" />
+        <link rel="stylesheet" th:href="@{/css/style.css}">
+    </head>
+
+    <body>
+        <div th:replace="fragmentos/navbar :: navbar"></div>
+
+        <main class="container my-4">
+            <div class="bienvenida">
+                <h1 class="text-center mb-4">Bienvenido a Librería LecturaSana</h1>
+            </div>
+
+            <p class="lead text-center">Explora nuestra vasta colección de cómics y mangas. ¡Tu próxima aventura te espera!</p>
+            <section class="mb-5">
+                <h2 class="mb-3 text-center">Novedades Destacadas</h2>
+                <div class="overflow-hidden" style="height: 400px;">
+                    <div id="novedadesCarousel" class="carousel slide h-100" data-bs-ride="carousel" data-bs-interval="3000" data-bs-pause="false">
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#novedadesCarousel" data-bs-slide-to="0" class="active"
+                                    aria-current="true" aria-label="Slide 1"></button>
+                            <button type="button" data-bs-target="#novedadesCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                            <button type="button" data-bs-target="#novedadesCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                        </div>
+                        <div class="carousel-inner h-100">
+                            <div class="carousel-item active h-100">
+                                <img src="/IMG/Imagen Index/blackclover.jpg" class="d-block w-100 h-100 object-fit-cover"
+                                     alt="Manga Novedad 1" />
+                                <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-2">
+                                    <h5>Black Clover Vol. 22</h5>
+                                    <p>La épica aventura de Naofumi Iwatani continúa.</p>
+                                </div>
+                            </div>
+                            <div class="carousel-item h-100">
+                                <img src="/IMG/Imagen Index/spiderman.jpeg" class="d-block w-100 h-100 object-fit-cover"
+                                     alt="Comic Novedad 2" />
+                                <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-2">
+                                    <h5>Spider-Man: La Última Cacería de Kraven</h5>
+                                    <p>Un clásico oscuro del trepamuros, ahora en edición de lujo.</p>
+                                </div>
+                            </div>
+                            <div class="carousel-item h-100">
+                                <img src="/IMG/Imagen Index/chaw.jpeg" class="d-block w-100 h-100 object-fit-cover"
+                                     alt="Manga Novedad 3" />
+                                <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-2">
+                                    <h5>Chainsaw Man Vol. 15</h5>
+                                    <p>Denji y Power se enfrentan a nuevos y aterradores demonios.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#novedadesCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Anterior</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#novedadesCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Siguiente</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-5">
+                <h2 class="mb-4 text-center">Nuestras Recomendaciones</h2>
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                    <div class="col">
+                        <div class="card h-100 shadow-sm">
+                            <div class="overflow-hidden" style="height: 250px;">
+                                <img src="/IMG/Imagen Index/MYHEROVOL30.webp" class="w-100 h-100 object-fit-cover"
+                                     alt="Manga Recomendado 1" />
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title">My Hero Academia Vol. 30</h5>
+                                <p class="card-text">La batalla final se acerca para Deku y sus compañeros.</p>
+                                <span class="badge bg-primary mb-2">Manga</span>
+                                <span class="badge bg-info mb-2">Shonen</span>
+                                <p class="card-text"><small class="text-muted">Autor: Kohei Horikoshi</small></p>
+                                <a th:href="@{/catalogo(genero='shonen')}" class="btn btn-primary">Ver Detalles</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100 shadow-sm">
+                            <div class="overflow-hidden" style="height: 250px;">
+                                <img src="/IMG/Imagen Index/WATCH.jpg" class="w-100 h-100 object-fit-cover"
+                                     alt="Comic Recomendado 2" />
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title">Watchmen</h5>
+                                <p class="card-text">La obra maestra de Alan Moore que redefinió el cómic de superhéroes.</p>
+                                <span class="badge bg-dark mb-2">Cómic USA</span>
+                                <span class="badge bg-secondary mb-2">Gráfica</span>
+                                <p class="card-text"><small class="text-muted">Autor: Alan Moore</small></p>
+                                <a th:href="@{/catalogo(genero='comic')}" class="btn btn-primary">Ver Detalles</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100 shadow-sm">
+                            <div class="overflow-hidden" style="height: 250px;">
+                                <img src="/IMG/Imagen Index/BERSEK.webp" class="w-100 h-100 object-fit-cover"
+                                     alt="Manga Recomendado 3" />
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title">Berserk Vol. 41</h5>
+                                <p class="card-text">La oscura fantasía de Kentaro Miura continúa cautivando a sus lectores.</p>
+                                <span class="badge bg-primary mb-2">Manga</span>
+                                <span class="badge bg-danger mb-2">Seinen</span>
+                                <p class="card-text"><small class="text-muted">Autor: Kentaro Miura</small></p>
+                                <a th:href="@{/catalogo(genero='seinen')}" class="btn btn-primary">Ver Detalles</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="container my-5 bg-light p-4 rounded shadow-sm">
+                <h2 class="text-center mb-4">Encuentra tu Estilo Favorito</h2>
+                <div class="row row-cols-2 row-cols-md-3 row-cols-lg-6 g-3 text-center">
+                    <div class="col">
+                        <a th:href="@{/catalogo(genero='shonen')}" class="d-block text-decoration-none text-dark">
+                            <div class="overflow-hidden rounded-circle mx-auto" style="width: 100px; height: 100px;">
+                                <img src="/IMG/Imagen Index/shonen.jpeg" class="w-100 h-100 object-fit-cover" alt="Shonen" />
+                            </div>
+                            <p class="fw-bold mt-2">Shonen</p>
+                        </a>
+                    </div>
+                    <div class="col">
+                        <a th:href="@{/catalogo(genero='shojo')}" class="d-block text-decoration-none text-dark">
+                            <div class="overflow-hidden rounded-circle mx-auto" style="width: 100px; height: 100px;">
+                                <img src="/IMG/Imagen Index/shojo.webp" class="w-100 h-100 object-fit-cover" alt="Shojo" />
+                            </div>
+                            <p class="fw-bold mt-2">Shojo</p>
+                        </a>
+                    </div>
+                    <div class="col">
+                        <a th:href="@{/catalogo(genero='seinen')}" class="d-block text-decoration-none text-dark">
+                            <div class="overflow-hidden rounded-circle mx-auto" style="width: 100px; height: 100px;">
+                                <img src="/IMG/Imagen Index/seinen.jpeg" class="w-100 h-100 object-fit-cover" alt="Seinen" />
+                            </div>
+                            <p class="fw-bold mt-2">Seinen</p>
+                        </a>
+                    </div>
+                    <div class="col">
+                        <a th:href="@{/catalogo(genero='superheroes')}" class="d-block text-decoration-none text-dark">
+                            <div class="overflow-hidden rounded-circle mx-auto" style="width: 100px; height: 100px;">
+                                <img src="/IMG/Imagen Index/super.jpeg" class="w-100 h-100 object-fit-cover" alt="Superhéroes" />
+                            </div>
+                            <p class="fw-bold mt-2">Superhéroes</p>
+                        </a>
+                    </div>
+                    <div class="col">
+                        <a th:href="@{/catalogo(genero='independiente')}" class="d-block text-decoration-none text-dark">
+                            <div class="overflow-hidden rounded-circle mx-auto" style="width: 100px; height: 100px;">
+                                <img src="/IMG/Imagen Index/inde.jpg" class="w-100 h-100 object-fit-cover" alt="Independiente" />
+                            </div>
+                            <p class="fw-bold mt-2">Independiente</p>
+                        </a>
+                    </div>
+                    <div class="col">
+                        <a th:href="@{/catalogo(genero='webtoon')}" class="d-block text-decoration-none text-dark">
+                            <div class="overflow-hidden rounded-circle mx-auto" style="width: 100px; height: 100px;">
+                                <img src="/IMG/Imagen Index/web.webp" class="w-100 h-100 object-fit-cover" alt="Webtoon" />
+                            </div>
+                            <p class="fw-bold mt-2">Webtoon</p>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="container my-5">
+                <h2 class="text-center mb-4">Colecciones Imprescindibles</h2>
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                    <div class="col">
+                        <div class="card h-100 shadow-sm">
+                            <div class="overflow-hidden" style="height: 250px;">
+                                <img src="/IMG/Imagen Index/drbal.jpeg" class="w-100 h-100 object-fit-cover" alt="Dragon Ball" />
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title">Saga Dragon Ball Completa</h5>
+                                <p class="card-text">Revive las aventuras de Goku desde el inicio hasta el final. ¡Una leyenda del manga!</p>
+                                <a th:href="@{/catalogo(saga='dragon-ball')}" class="btn btn-primary">Ver Colección</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100 shadow-sm">
+                            <div class="overflow-hidden" style="height: 250px;">
+                                <img src="/IMG/Imagen Index/Civilwar.webp" class="w-100 h-100 object-fit-cover" alt="Civil War" />
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title">Marvel: Civil War</h5>
+                                <p class="card-text">El evento que dividió a los héroes más grandes de Marvel. ¡No te lo puedes perder!</p>
+                                <a th:href="@{/catalogo(saga='civil-war')}" class="btn btn-primary">Ver Colección</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100 shadow-sm">
+                            <div class="overflow-hidden" style="height: 250px;">
+                                <img src="/IMG/Imagen Index/Onepice.jpg" class="w-100 h-100 object-fit-cover" alt="One Piece" />
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title">One Piece: La Gran Aventura</h5>
+                                <p class="card-text">Únete a Luffy y los Piratas del Sombrero de Paja en su búsqueda del One Piece.</p>
+                                <a th:href="@{/catalogo(saga='one-piece')}" class="btn btn-primary">Ver Colección</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="text-center bg-light p-5 rounded shadow-sm">
+                <h2 class="mb-3">¿No encuentras lo que buscas?</h2>
+                <p class="lead mb-4">Nuestro catálogo es vasto y siempre estamos añadiendo nuevos títulos. ¡Explóralo completo!</p>
+                <a th:href="@{/catalogo}" class="btn btn-lg btn-success">Ir al Catálogo Completo</a>
+            </section>
+        </main>
+
+        <div th:replace="fragmentos/footer :: footer"></div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>

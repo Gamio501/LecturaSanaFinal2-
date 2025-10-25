@@ -1,0 +1,70 @@
+<div th:fragment="navbar" xmlns:th="http://www.thymeleaf.org">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" th:href="@{/}">Librería LecturaSana</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" th:href="@{/}">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/catalogo}">Catálogo</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/novedades}">Novedades</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/carrito}">Carrito</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/contacto}">Contacto</a></li>
+                </ul>
+
+               
+                <div class="d-flex flex-column flex-lg-row gap-2 align-items-center mt-3 mt-lg-0">
+
+                  
+                    <div class="btn-group w-100 w-lg-auto" role="group" th:if="${session.usuarioNombre != null}">
+                        <button type="button" class="btn btn-outline-light btn-sm dropdown-toggle w-100 w-lg-auto"
+                                data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">
+                            <i class="bi bi-person-circle me-1"></i>
+                            <span th:text="${session.usuarioNombre}">Usuario</span>
+                        </button>
+                        <ul class="dropdown-menu" style="min-width: max-content;">
+                            <li><a class="dropdown-item" th:href="@{/perfil}">Mi perfil</a></li>
+                            <li><a class="dropdown-item" th:href="@{/logout}">Cerrar sesión</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Dropdown cuando no hay sesión -->
+                    <div class="btn-group w-100 w-lg-auto" role="group" th:if="${session.usuarioNombre == null}">
+                        <button type="button" class="btn btn-outline-light btn-sm dropdown-toggle w-100 w-lg-auto"
+                                data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">
+                            <i class="bi bi-person-circle me-1"></i>
+                            Login
+                        </button>
+                        <ul class="dropdown-menu w-100" style="min-width: max-content;">
+                            <li><a class="dropdown-item" th:href="@{/login}">Inicia Sesión</a></li>
+                            <li><a class="dropdown-item" th:href="@{/perfil}">Mi perfil</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Botón de registro -->
+                    <!-- Botón de registro -->
+                    <div class="btn-group w-100 w-lg-auto" role="group" th:if="${session.usuarioNombre == null}">
+                        <a href="/registro"
+                           class="btn btn-outline-light btn-sm  w-100 w-lg-auto d-flex align-items-center justify-content-center">
+                            <i class="bi bi-person me-1"></i>Registrate
+                        </a>
+                    </div>
+
+                    <!-- Botón de carrito -->
+                    <a th:href="@{/carrito}" 
+                       class="btn btn-outline-light btn-sm position-relative w-100 w-lg-auto">
+                        <i class="bi bi-cart3 me-1"></i> Carrito
+                        <span id="cart-count"
+                              class="badge bg-danger position-absolute top-0 start-100 translate-middle rounded-pill">0</span>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </nav>
+</div>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div th:replace="fragmentos/navbar :: navbar"></div>
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg rounded-4">
+                <div class="card-header text-center bg-primary text-white">
+                    <h4>Perfil de Usuario</h4>
+                </div>
+                <div class="card-body text-center">
+                    <h5 class="card-title">
+                        Bienvenido, <span th:text="${session.usuarioNombre}">Usuario</span> 👋
+                    </h5>
+                    
+                    <p class="card-text mt-3">
+                        Aquí puedes ver tus datos básicos.  
+                        (En un sistema real se mostrarían más detalles desde la BD )
+                    </p>
+
+                    <a th:href="@{/logout}" class="btn btn-danger mt-3">Cerrar sesión</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div th:replace="fragmentos/footer :: footer"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
